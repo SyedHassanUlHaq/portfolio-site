@@ -5,6 +5,7 @@ import { lastUpdated, site, testimonials } from "../../../content/site";
 import CtaBand from "@/components/CtaBand";
 import { Section } from "@/components/Section";
 import { getListedProjects } from "@/lib/projects";
+import { whatsapp } from "@/lib/contact";
 import { abs, crumbs, homeOgImageUrl, monthYear } from "@/lib/seo";
 import { withBase } from "@/lib/url";
 
@@ -83,7 +84,11 @@ export default function About() {
             ["Upwork", "100% Job Success Score, with five-star client reviews on the profile"],
             ["Credential", "Google Summer of Code 2024 mentee under Chips Alliance (Zvk support in T1, a RISC-V vector coprocessor)"],
             ["How he works", "Solo, end to end: design, build, integrate and release. Sometimes alongside a client's own developers"],
-            ["Availability", "Currently available for new projects"],
+            ["Availability", "Currently available for new projects; flexible with time zones"],
+            ["Language", "English"],
+            ["Contracts", "Through Upwork or by direct invoice, whichever the client prefers"],
+            ["NDA and data", "Happy to sign an NDA and to follow the client's requirements for how data is handled"],
+            ["Support", "Two months of support after delivery"],
           ].map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="border-b border-ink/15 pt-4 text-sm font-semibold uppercase tracking-wider text-faint sm:py-4">{k}</dt>
@@ -95,6 +100,7 @@ export default function About() {
             <dd className="border-b border-ink/15 pb-4 sm:py-4">
               <a className={link} href={`mailto:${c.email}`}>{c.email}</a>
               {c.calendly && <> · <a className={link} href={c.calendly} target="_blank" rel="noopener noreferrer">Book a call</a></>}
+              {whatsapp() && <> · <a className={link} href={whatsapp()!} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}
             </dd>
           </div>
           <div className="contents">

@@ -1,12 +1,12 @@
 import { NEEDS } from "../../content/taxonomy";
 import { site } from "../../content/site";
 import { ev } from "@/lib/analytics";
-import { book } from "@/lib/contact";
+import { book, whatsapp } from "@/lib/contact";
 import { loomId } from "@/lib/loom";
 import { youtubeId } from "@/lib/video";
 import { withBase } from "@/lib/url";
 import AssistantLink from "./AssistantLink";
-import { Star } from "./Icons";
+import { Star, WhatsApp } from "./Icons";
 import NeedPicker from "./NeedPicker";
 import VideoFacade from "./VideoFacade";
 
@@ -51,6 +51,17 @@ export default function Hero({ availableNeeds }: { availableNeeds: string[] }) {
               >
                 Book a call
               </a>
+              {whatsapp() && (
+                <a
+                  href={whatsapp()!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  {...ev("cta-click", { where: "hero-whatsapp" })}
+                  className={`${btn} gap-2 border-2 border-ink/15 bg-surface text-ink hover:border-ink`}
+                >
+                  <WhatsApp className="h-4 w-4" /> WhatsApp
+                </a>
+              )}
               {contact.upwork && (
                 <a
                   href={contact.upwork}
@@ -59,7 +70,7 @@ export default function Hero({ availableNeeds }: { availableNeeds: string[] }) {
                   {...ev("cta-click", { where: "hero-upwork" })}
                   className={`${btn} border-2 border-ink/15 bg-surface text-ink hover:border-ink`}
                 >
-                  View my Upwork profile
+                  Upwork profile
                 </a>
               )}
               <AssistantLink className="text-[15px] font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent" />

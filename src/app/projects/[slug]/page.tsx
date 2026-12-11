@@ -7,13 +7,13 @@ import { Chip } from "@/components/Chip";
 import Cover from "@/components/Cover";
 import CtaBand, { InlineCta } from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
-import { Chevron, External, Lock } from "@/components/Icons";
+import { Chevron, External, Lock, WhatsApp } from "@/components/Icons";
 import ProjectCard from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import ShareButtons from "@/components/ShareButtons";
 import VideoFacade from "@/components/VideoFacade";
 import { ev } from "@/lib/analytics";
-import { mailto } from "@/lib/contact";
+import { mailto, whatsapp } from "@/lib/contact";
 import { industryLabel, needLabel, techLabel, typeLabel } from "@/lib/labels";
 import { getAllProjects, getProject, getRelated, toCard } from "@/lib/projects";
 import { abs, crumbs, metaDescription, monthYear, ogImageUrl, pageTitle, homeOgImageUrl } from "@/lib/seo";
@@ -267,6 +267,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             {site.contact.calendly && (
               <a href={site.contact.calendly} target="_blank" rel="noopener noreferrer" {...ev("cta-click", { where: "project-calendly", project: p.slug })} className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-ink/15 bg-white/60 font-medium text-ink hover:border-ink">
                 Book a quick call
+              </a>
+            )}
+            {whatsapp() && (
+              <a href={whatsapp(`Hi Hassan, I saw "${p.title}" and I'd like something similar.`)!} target="_blank" rel="noopener noreferrer" {...ev("cta-click", { where: "project-whatsapp", project: p.slug })} className="mt-3 flex items-center justify-center gap-1.5 text-sm font-medium text-ink underline decoration-ink/30 decoration-2 underline-offset-4 hover:decoration-accent">
+                <WhatsApp className="h-4 w-4" /> Or message me on WhatsApp
               </a>
             )}
           </div>

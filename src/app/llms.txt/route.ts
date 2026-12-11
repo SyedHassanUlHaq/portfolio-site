@@ -19,6 +19,7 @@ export function GET() {
     "## Contact and profiles",
     `- Email: ${c.email}`,
     c.calendly && `- Book a call: ${c.calendly}`,
+    c.whatsapp && `- WhatsApp: https://wa.me/${c.whatsapp}`,
     c.upwork && `- Upwork: ${c.upwork}`,
     c.linkedin && `- LinkedIn: ${c.linkedin}`,
     c.github && `- GitHub: ${c.github}`,

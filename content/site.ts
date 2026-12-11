@@ -47,6 +47,8 @@ export const site = {
     github: "https://github.com/SyedHassanUlHaq",
     linkedin: "https://linkedin.com/in/syed-hassan-ul-haq",
     youtube: "https://www.youtube.com/@hassanulhaq3356",
+    /** WhatsApp number, digits only with country code. Leave empty to hide the WhatsApp buttons. */
+    whatsapp: "923183917033",
   },
 
   /** Small trust strip under the hero. Only put verifiable facts here. */
@@ -120,6 +122,10 @@ export const faq = [
   { q: "Do you work alone?", a: "Mostly, yes. On the projects in my portfolio I was the sole engineer and built everything end to end. On some, such as the 5dot mobile app, I worked alongside the client's separate backend developer." },
   { q: "How do we start a project?", a: "Send me a short description of the problem by email or on Upwork, or book a call. I reply with how I'd approach it and point to the closest thing I've already built." },
   { q: "How much does it cost?", a: "It depends on the scope: what the system needs to do, which tools it connects and how much custom work is involved, so I don't list fixed prices. Describe what you need and I'll tell you honestly how I'd approach it and what's involved." },
+  { q: "What time zones and languages do you work in?", a: "I'm flexible with time zones and can work around your hours, whether you're in the USA, Europe or the UAE. Calls are booked in your own timezone, and I work in English." },
+  { q: "Will you sign an NDA?", a: "Yes, I'm happy to. I'm also happy to follow your requirements for how your data and tools are handled. Tell me what you need before we start and I'll tell you what's possible." },
+  { q: "How do payments and contracts work?", a: "Either through Upwork or by direct invoice, whichever you prefer." },
+  { q: "Do you offer support after the project is finished?", a: "Yes. I include two months of support after delivery." },
   { q: "How long does a project take?", a: "That depends on the size. A single automation is much quicker than a full app with an app-store release. Once you've described the project I'll give you a realistic estimate rather than a guess." },
   { q: "Which tools and technologies do you use?", a: "For AI and automation: n8n, Zapier, OpenAI, Claude, ElevenLabs, Twilio, GoHighLevel and HubSpot. For building products: Python, FastAPI, React, TypeScript, Supabase, PostgreSQL, and React Native with Expo for mobile apps." },
   { q: "Can I see examples of your work?", a: "Yes. Every project in the portfolio explains the problem, what I built, my role and what the system does, and most have screenshots. You can browse by what you need or search by industry and tool." },
