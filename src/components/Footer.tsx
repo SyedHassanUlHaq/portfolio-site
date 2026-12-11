@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NEEDS, TECH, TOOL_PAGES } from "../../content/taxonomy";
 import { site } from "../../content/site";
+import { whatsapp } from "@/lib/contact";
 import { getListedProjects } from "@/lib/projects";
 import { Github, Linkedin } from "./Icons";
 
@@ -39,6 +40,7 @@ export default function Footer() {
             <li><Link href="/#about" prefetch={false} className={link}>About</Link></li>
             {c.upwork && <li><a className={link} href={c.upwork} target="_blank" rel="noopener noreferrer">Upwork profile</a></li>}
             {c.youtube && <li><a className={link} href={c.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>}
+            {whatsapp() && <li><a className={link} href={whatsapp()!} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
             <li><a className={link} href={`mailto:${c.email}`}>{c.email}</a></li>
           </ul>
         </nav>

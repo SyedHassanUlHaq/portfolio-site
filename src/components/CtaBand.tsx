@@ -1,6 +1,7 @@
 import { site } from "../../content/site";
 import { ev } from "@/lib/analytics";
-import { book, mailto } from "@/lib/contact";
+import { book, mailto, whatsapp } from "@/lib/contact";
+import { WhatsApp } from "./Icons";
 
 const primary = "inline-flex h-12 items-center justify-center rounded-full bg-ink px-7 font-medium text-bg transition hover:bg-accent";
 const secondary = "inline-flex h-12 items-center justify-center rounded-full border-2 border-ink/20 bg-white/60 px-7 font-medium text-ink transition hover:border-ink";
@@ -27,8 +28,14 @@ export default function CtaBand({ id, eyebrow, heading, text, where }: { id?: st
             </a>
           )}
         </div>
-        <p className="mt-5 text-sm text-ink/70">
-          Prefer email?{" "}
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-ink/70">
+          <span>Prefer to message?</span>
+          {whatsapp() && (
+            <a href={whatsapp()!} target="_blank" rel="noopener noreferrer" {...ev("cta-click", { where: `${where}-whatsapp` })} className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-ink/30 decoration-2 underline-offset-4 hover:decoration-accent">
+              <WhatsApp className="h-4 w-4" /> WhatsApp
+            </a>
+          )}
+          <span aria-hidden>·</span>
           <a href={mailto("Project inquiry")} {...ev("cta-click", { where: `${where}-email` })} className="font-medium text-ink underline decoration-ink/30 decoration-2 underline-offset-4 hover:decoration-accent">
             {site.contact.email}
           </a>

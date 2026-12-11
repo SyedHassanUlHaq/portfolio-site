@@ -654,9 +654,21 @@ export const AUDIENCES: Record<string, AudiencePage> = {
             "a": "It depends on the scope: what the system needs to do, which tools it connects and how much custom work is involved, so I don't list fixed prices. Describe what you need and I'll tell you honestly how I'd approach it and what's involved."
         },
         {
-            "q": "I'm in the USA, Europe or the UAE. How do we work together?",
-            "a": "Remotely. Book a call and the available times show in your own timezone, or message me by email or on Upwork."
-        },
+      "q": "I'm in the USA, Europe or the UAE. How do we work together?",
+      "a": "Remotely, in English, and around your hours: I'm flexible with time zones. Book a call and the times show in your own timezone, or message me on WhatsApp, on Upwork or by email."
+},
+      {
+      "q": "Will you sign an NDA, and how do you handle my data?",
+      "a": "I'm happy to sign an NDA and to follow your requirements for how your data and tools are handled. Tell me what you need before we start and I'll tell you what's possible."
+},
+      {
+      "q": "How do payments work?",
+      "a": "Either through Upwork or by direct invoice, whichever you prefer."
+},
+      {
+      "q": "What happens after the project is delivered?",
+      "a": "I include two months of support after delivery."
+},
         {
             "q": "Where should I start?",
             "a": "With one process: the one that costs you the most time each week. A small automation that works is a good first step, and we can build from it."
