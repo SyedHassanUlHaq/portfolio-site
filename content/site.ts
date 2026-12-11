@@ -12,7 +12,7 @@ export const site = {
   hero: {
     eyebrow: "AI Automation & Agent Engineer",
     headline: "I build AI agents and automations that take real work off your team.",
-    sub: "AI that answers your calls, finds your leads, writes your reports and connects your tools. Built solo, end to end, for real businesses.",
+    sub: "AI that answers your calls, finds your leads, writes your reports and connects your tools. Built solo, end to end, for small businesses that want to grow.",
     primaryCta: "See work like yours",
     secondaryCta: "Start a conversation",
     pickerPrefix: "I want AI to",
@@ -46,6 +46,7 @@ export const site = {
     calendly: "https://calendly.com/syedhassan27/new-meeting",
     github: "https://github.com/SyedHassanUlHaq",
     linkedin: "https://linkedin.com/in/syed-hassan-ul-haq",
+    youtube: "https://www.youtube.com/@hassanulhaq3356",
   },
 
   /** Small trust strip under the hero. Only put verifiable facts here. */
@@ -83,9 +84,9 @@ export const assistant = {
 
 /** Search-engine settings. */
 export const seo = {
-  homeTitle: "Syed Hassan Ul Haq | AI Automation & AI Agent Developer",
+  homeTitle: "AI Automation for Small Businesses | Syed Hassan Ul Haq",
   homeDescription:
-    "Freelance AI automation engineer building AI voice agents, chatbots, CRM automations and n8n workflows. See real projects, demo videos and book a call.",
+    "Freelance AI automation engineer helping small businesses in the USA, Europe and the UAE grow with AI voice agents, chatbots, CRM automation and n8n workflows.",
   /** Google Search Console HTML-tag verification token (the content="…" value). Leave empty until you have one. */
   googleVerification: process.env.NEXT_PUBLIC_GSC_TOKEN || "xvC3-XVQbEqL06ObdzwySDN9-rwThpGFSJ0X0BlqMsA",
 };
@@ -111,7 +112,7 @@ export const testimonials = [
 export const endorsements = ["Solution Oriented", "Clear Communicator", "Detail Oriented", "Reliable", "Committed to Quality"];
 
 /** Site-wide "last updated" date (YYYY-MM-DD). Bump it whenever you make a meaningful content change. */
-export const lastUpdated = "2026-11-16";
+export const lastUpdated = "2026-12-11";
 
 /** Common questions, shown on the homepage and marked up for search and AI answers. Edit the answers here (add real pricing/timelines when you're ready). */
 export const faq = [

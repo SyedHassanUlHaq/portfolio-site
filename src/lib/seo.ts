@@ -35,3 +35,11 @@ export const faqSchema = (items: { q: string; a: string }[]) => ({
   "@type": "FAQPage",
   mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
 });
+
+/** Where and who the services are aimed at, for structured data. */
+export const areaServed = [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Arab Emirates" },
+  { "@type": "Place", name: "Europe" },
+];
+export const audience = { "@type": "BusinessAudience", audienceType: "Small business owners" };

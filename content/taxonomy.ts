@@ -38,7 +38,7 @@ export const NEEDS: Record<string, Term & { phrase: string; tone: Tone; seoTitle
             "a": "Yes. In my projects the agent submits structured details through webhook tools and writes the outcome of each call back to the CRM, so statuses update without manual entry."
       }
 ],
-    seoTitle: "AI Voice Agent Developer for Business Calls",
+    seoTitle: "AI Voice Agent for Small Business Calls",
     seoDescription: "Hire an AI voice agent developer: inbound AI receptionists and outbound follow-up callers built with ElevenLabs, Twilio and CRM integration. See real projects.",
     h1: "AI voice agents that answer and make your calls",
     intro: "I build AI phone agents that answer inbound calls like a real receptionist, follow up with leads by phone, qualify callers and write the outcome straight into your CRM. They run on ElevenLabs, Twilio and your existing tools, and I handle the whole build myself.",
@@ -64,7 +64,7 @@ export const NEEDS: Record<string, Term & { phrase: string; tone: Tone; seoTitle
             "a": "Each email is written for the individual lead from real research on their company, rather than from one shared template."
       }
 ],
-    seoTitle: "AI Cold Email & Lead Generation Automation",
+    seoTitle: "AI Lead Generation for Small Business",
     seoDescription: "Automated lead discovery, company research, personalised AI emails and smart follow-ups using n8n, Apollo and Instantly. See how I built it.",
     h1: "Lead generation and cold email that runs itself",
     intro: "I build systems that find prospects, research each company, write personalised emails with AI, enrol leads in email campaigns and follow up based on how each lead behaves. Below are the outbound and lead-generation systems I've built.",
@@ -90,7 +90,7 @@ export const NEEDS: Record<string, Term & { phrase: string; tone: Tone; seoTitle
             "a": "Yes. I built a two-way sync between Google Sheets and Monday.com using Apps Script and the Monday.com GraphQL API, with batch processing and retries."
       }
 ],
-    seoTitle: "CRM & Sales Automation Developer",
+    seoTitle: "CRM Automation for Small Business",
     seoDescription: "CRM and sales automation with GoHighLevel, Monday.com, Zapier and n8n: calls, forms and deals synced to the right pipeline stage automatically.",
     h1: "CRM and sales automation that keeps your pipeline current",
     intro: "I connect calls, forms, call recordings and deals to your CRM so every lead lands at the right stage without manual data entry. My work spans GoHighLevel, Monday.com, Zapier and n8n.",
@@ -116,7 +116,7 @@ export const NEEDS: Record<string, Term & { phrase: string; tone: Tone; seoTitle
             "a": "Yes. Scheduled n8n workflows sync the data, for example weekly, so the dashboard stays current without anyone touching it."
       }
 ],
-    seoTitle: "Automated Reporting & Analytics Dashboards",
+    seoTitle: "Automated Reporting for Small Business",
     seoDescription: "Automated reporting and analytics dashboards that pull data from your marketing, sales and project tools, with AI-written summaries. See real projects.",
     h1: "Reports and dashboards that fill themselves",
     intro: "I build dashboards and scheduled reports that pull numbers from your marketing, sales and project tools, so nobody copies figures by hand. Some include AI-written summaries and recommendations.",
@@ -442,3 +442,225 @@ export const SYNONYMS: string[][] = [
   ["ecommerce", "e-commerce", "shopify", "store"],
   ["postgres", "postgresql"],
 ];
+
+/** Landing pages for the tools clients search for by name. `{count}` becomes the number of projects using the tool. Every claim comes from a portfolio project or an Upwork review. */
+export type ToolPage = { seoTitle: string; seoDescription: string; h1: string; answer: string; intro: string; faq: Faq[] };
+export const TOOL_PAGES: Record<string, ToolPage> = {
+  "n8n": {
+    "seoTitle": "n8n Developer for AI Agents & Automation",
+    "seoDescription": "Hire an n8n developer: AI agents, voice agent backends, lead generation, CRM syncs and reporting workflows. See {count} real n8n projects.",
+    "h1": "n8n workflows that run your business processes",
+    "answer": "n8n is a workflow automation platform that connects apps and AI models into automated processes. I build production n8n workflows for AI agents, voice agents, lead generation, CRM syncs and reporting, and I also debug and fix existing ones.",
+    "intro": "{count} of the projects in my portfolio run on n8n, from AI chatbots that search company documents to voice agents that update a CRM. Here they are.",
+    "faq": [
+        {
+            "q": "What have you built with n8n?",
+            "a": "AI chatbots and knowledge assistants, voice-agent backends for ElevenLabs and Twilio, cold-email and lead-generation systems, Instagram reply automation, CRM and sales-call syncs, Asana and Slack automations, and scheduled marketing reports."
+        },
+        {
+            "q": "Can you fix or debug an existing n8n workflow?",
+            "a": "Yes. A client hired me to debug a voice assistant built with ElevenLabs, n8n and Twilio, and rated the work five stars. Send me the workflow and what's going wrong."
+        },
+        {
+            "q": "Can n8n run AI agents?",
+            "a": "Yes. In my projects n8n workflows call OpenAI and Claude, search company documents by meaning, keep conversation context, and trigger actions such as sending emails or updating a CRM."
+        }
+    ]
+},
+  "elevenlabs": {
+    "seoTitle": "ElevenLabs Voice Agent Developer",
+    "seoDescription": "Hire an ElevenLabs voice agent developer: AI receptionists, outbound follow-up callers and voice knowledge assistants connected to your CRM. See real projects.",
+    "h1": "ElevenLabs voice agents that sound human and do real work",
+    "answer": "ElevenLabs Agents lets you build conversational AI that talks by phone or in an app. I build and tune ElevenLabs voice agents with prompts, guardrails, knowledge bases and CRM integrations, and I debug existing ones.",
+    "intro": "{count} of my projects are ElevenLabs voice agents: an inbound receptionist, an outbound follow-up caller, and a voice assistant that answers staff questions from company SOPs.",
+    "faq": [
+        {
+            "q": "What kinds of ElevenLabs agents have you built?",
+            "a": "An inbound AI receptionist that qualifies callers and writes to the CRM, an outbound agent that follows up with leads and updates their status, and a voice assistant that answers questions from a knowledge base kept in sync with company documents."
+        },
+        {
+            "q": "Can you connect an ElevenLabs agent to my CRM and phone system?",
+            "a": "Yes. I've connected agents to GoHighLevel through webhook tools, to n8n for workflows, and to Twilio for phone calls."
+        },
+        {
+            "q": "Can you fix an ElevenLabs agent that isn't working?",
+            "a": "Yes. I've debugged live voice assistants built on ElevenLabs, n8n and Twilio for clients, and that work was rated five stars."
+        }
+    ]
+},
+  "gohighlevel": {
+    "seoTitle": "GoHighLevel Automation Developer",
+    "seoDescription": "Hire a GoHighLevel developer: CRM automations, an AI voice receptionist, webhooks, and Zapier and n8n integrations. See real GoHighLevel projects.",
+    "h1": "GoHighLevel automations that keep your pipeline moving",
+    "answer": "GoHighLevel is an all-in-one CRM and marketing platform. I build automations on top of it: AI voice agents that write into it, workflows that move deals between stages, and integrations with Zapier, n8n, Fathom and Microsoft Teams.",
+    "intro": "{count} projects in my portfolio run on or connect to GoHighLevel.",
+    "faq": [
+        {
+            "q": "What have you built on GoHighLevel?",
+            "a": "An AI voice receptionist that creates and updates contacts and opportunities, a sales-call pipeline where call summaries become opportunities, a client-onboarding flow that creates a Microsoft Teams channel when a form is submitted, and a marketing dashboard that pulls email results from it."
+        },
+        {
+            "q": "Can you connect GoHighLevel to other tools?",
+            "a": "Yes, with webhooks, Zapier and n8n. I've connected it to Fathom, Microsoft Teams, Google Sheets, Supabase and ElevenLabs."
+        }
+    ]
+},
+  "zapier": {
+    "seoTitle": "Zapier Automation Expert",
+    "seoDescription": "Hire a Zapier expert: multi-step Zaps with paths and code steps, CRM and call-recording syncs, Microsoft Teams provisioning. See real projects.",
+    "h1": "Zapier automations that connect your apps without manual work",
+    "answer": "Zapier connects apps so that an event in one triggers actions in others. I build multi-step Zaps with paths, filters, formatters and code steps, and combine them with n8n when a workflow needs more power.",
+    "intro": "{count} of my projects use Zapier.",
+    "faq": [
+        {
+            "q": "What have you built with Zapier?",
+            "a": "A Fathom-to-GoHighLevel pipeline that turns call summaries into CRM opportunities, and a client-onboarding automation that creates a Microsoft Teams channel and posts a message whenever a deal moves stage."
+        },
+        {
+            "q": "Should I use Zapier or n8n?",
+            "a": "I use both. Zapier is quick for straightforward app-to-app triggers, while n8n suits branching, AI-heavy and data-heavy workflows. I'll tell you which fits your case."
+        }
+    ]
+},
+  "supabase": {
+    "seoTitle": "Supabase Developer for AI Apps",
+    "seoDescription": "Hire a Supabase developer: auth, Postgres, row-level security and AI vector search for dashboards, knowledge bases and chatbots. See {count} real projects.",
+    "h1": "Supabase backends for AI apps, dashboards and search",
+    "answer": "Supabase is an open-source backend with Postgres, authentication, storage and vector search. I use it as the database and login layer for dashboards, knowledge bases and AI chatbots, including search by meaning using embeddings.",
+    "intro": "{count} of my projects are built on Supabase.",
+    "faq": [
+        {
+            "q": "What have you built with Supabase?",
+            "a": "An SOP knowledge base with roles, version history and automatic embeddings, an internal chatbot that searches documents by meaning, marketing and sales dashboards, an operations dashboard for AI workflows, and the data layer behind Instagram-reply and event-search systems."
+        },
+        {
+            "q": "Can you add AI search to my data with Supabase?",
+            "a": "Yes. I store embeddings in Supabase's vector store (pgvector), retrieve by meaning, and keep them in sync when your documents change."
+        },
+        {
+            "q": "Do you handle login and permissions?",
+            "a": "Yes. I use Supabase Auth with role-based access and row-level security policies."
+        }
+    ]
+},
+  "openai": {
+    "seoTitle": "OpenAI API Developer & AI Agent Builder",
+    "seoDescription": "Hire an OpenAI developer: chatbots, RAG over your documents, AI agents with tools, AI-written reports and data extraction. See {count} real projects.",
+    "h1": "OpenAI-powered chatbots, agents and automations",
+    "answer": "I use the OpenAI API for language models and embeddings inside real systems: chatbots that answer from your documents, agents that use tools, AI-written reports, and data extraction, usually orchestrated in n8n or Python.",
+    "intro": "{count} of my projects use OpenAI. I also use Claude and other models where they're a better fit.",
+    "faq": [
+        {
+            "q": "What have you built with OpenAI?",
+            "a": "A knowledge chatbot with vector search, Instagram comment replies grounded in real data, weekly productivity reports with AI-written analysis, campaign scheduling from a Slack request, web-form filling, and LLM data extraction from varied datasets."
+        },
+        {
+            "q": "Do you only use OpenAI?",
+            "a": "No. I also use Claude, Mistral and ElevenLabs depending on the job, and I'll recommend what suits yours."
+        }
+    ]
+},
+  "twilio": {
+    "seoTitle": "Twilio Voice Developer for AI Agents",
+    "seoDescription": "Hire a Twilio developer for AI voice agents: outbound follow-up calls, voicemail handling and call workflows with ElevenLabs and n8n.",
+    "h1": "Twilio phone calls, powered by AI voice agents",
+    "answer": "Twilio provides the phone lines and call infrastructure, and an AI voice agent provides the conversation. I connect them, typically with ElevenLabs and n8n, so calls can be placed, answered and logged automatically.",
+    "intro": "My outbound follow-up caller places its calls through Twilio, and I've also debugged other clients' Twilio-based voice assistants.",
+    "faq": [
+        {
+            "q": "What have you built with Twilio?",
+            "a": "An outbound follow-up system that fetches leads, places AI-driven calls, handles voicemail and updates the CRM with the outcome of each call."
+        },
+        {
+            "q": "Can you debug a voice assistant that uses Twilio?",
+            "a": "Yes. A client hired me to debug a voice assistant built with ElevenLabs, n8n and Twilio, and rated the work five stars."
+        }
+    ]
+},
+  "expo": {
+    "seoTitle": "React Native & Expo Mobile App Developer",
+    "seoDescription": "Hire a React Native and Expo developer: iOS and Android apps, App Store and Google Play releases, push notifications, Apple and Google sign-in.",
+    "h1": "React Native apps, from first screen to app-store release",
+    "answer": "React Native with Expo builds iOS and Android apps from one codebase. I build the app, set up sign-in and push notifications, and handle the build and release pipeline for both app stores.",
+    "intro": "My 5dot project is a cross-platform app I built end to end on Expo.",
+    "faq": [
+        {
+            "q": "Can you release an app to the App Store and Google Play?",
+            "a": "Yes. I own the native build and release pipeline for both stores, including the Apple developer setup, signing, store submission and privacy declarations."
+        },
+        {
+            "q": "Can you fix app-store build and upgrade problems?",
+            "a": "Yes. On 5dot I fixed a Google Play rejection caused by the new 16 KB memory-page requirement by upgrading Expo SDK 52 to 54, then resolved the iOS and Android build errors that followed, working from the raw build logs."
+        },
+        {
+            "q": "Which integrations have you built into mobile apps?",
+            "a": "Sign in with Apple and Google, email sign-in with one-time codes, push notifications on iOS and Android, Firebase analytics and remote config, and secure token storage."
+        }
+    ]
+},
+};
+
+/** Pages written for a type of client rather than a service. `starts` maps everyday problems to the service that solves them. */
+export type AudiencePage = { label: string; seoTitle: string; seoDescription: string; h1: string; answer: string; intro: string; starts: [string, string][]; faq: Faq[] };
+export const AUDIENCES: Record<string, AudiencePage> = {
+  "small-business": {
+    "label": "Small businesses",
+    "seoTitle": "AI Automation for Small Business Owners",
+    "seoDescription": "AI automation for small businesses in the USA, Europe and the UAE: voice receptionists, lead follow-up, CRM, reporting and integrations. See real projects.",
+    "h1": "AI that handles the repetitive work, so your small business can grow",
+    "answer": "AI automation for a small business means software that does repetitive work for you, such as answering calls, following up with leads, updating your CRM and building reports, so you and your team can spend your time on customers and growth. I design and build these systems end to end for small businesses in the USA, Europe and the UAE.",
+    "intro": "You don't need a technical team to start. Tell me which part of your week eats the most time and I'll tell you honestly whether AI can take it on, how I'd build it, and which of my projects is closest.",
+    "starts": [
+        [
+            "Missed calls and slow follow-up",
+            "calls"
+        ],
+        [
+            "Not enough leads, or no time to chase them",
+            "leads"
+        ],
+        [
+            "Admin and CRM eating your week",
+            "crm"
+        ],
+        [
+            "Reports built by hand in spreadsheets",
+            "reports"
+        ],
+        [
+            "Staff asking the same questions again and again",
+            "knowledge"
+        ],
+        [
+            "Customer messages piling up",
+            "social"
+        ],
+        [
+            "Copy-pasting between your tools",
+            "connect"
+        ]
+    ],
+    "faq": [
+        {
+            "q": "What can AI automation do for a small business?",
+            "a": "It can answer and make phone calls, follow up with new leads, keep your CRM updated, produce weekly reports, answer customer questions on social media and in chat, and move information between the tools you already use. Each of those is a project in my portfolio."
+        },
+        {
+            "q": "Do I need a technical team?",
+            "a": "No. I build the system end to end and connect it to the tools you already use. What I need from you is a clear description of the process you want off your plate."
+        },
+        {
+            "q": "How much does it cost?",
+            "a": "It depends on the scope: what the system needs to do, which tools it connects and how much custom work is involved, so I don't list fixed prices. Describe what you need and I'll tell you honestly how I'd approach it and what's involved."
+        },
+        {
+            "q": "I'm in the USA, Europe or the UAE. How do we work together?",
+            "a": "Remotely. Book a call and the available times show in your own timezone, or message me by email or on Upwork."
+        },
+        {
+            "q": "Where should I start?",
+            "a": "With one process: the one that costs you the most time each week. A small automation that works is a good first step, and we can build from it."
+        }
+    ]
+},
+};
