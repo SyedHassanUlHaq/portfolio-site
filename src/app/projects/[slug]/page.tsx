@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "../../../../content/site";
+import { TOOL_PAGES } from "../../../../content/taxonomy";
 import { Chip } from "@/components/Chip";
 import Cover from "@/components/Cover";
 import CtaBand, { InlineCta } from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
-import { Back, Chevron, External, Lock } from "@/components/Icons";
+import { Chevron, External, Lock } from "@/components/Icons";
 import ProjectCard from "@/components/ProjectCard";
 import { Section } from "@/components/Section";
 import ShareButtons from "@/components/ShareButtons";
@@ -77,9 +78,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
-        <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
-          <Back className="h-4 w-4" /> All projects
-        </Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+          <Link href="/" prefetch={false} className="hover:text-ink">Home</Link>
+          <span aria-hidden>/</span>
+          <Link href="/projects" className="hover:text-ink">Projects</Link>
+          <span aria-hidden>/</span>
+          <span className="text-ink">{p.seoTitle ?? p.title}</span>
+        </nav>
 
         <header className="mt-6 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">{p.needs.map(needLabel).join(" · ")}</p>
@@ -213,12 +218,27 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <dl className="space-y-4 rounded-2xl border border-line bg-surface p-5 text-sm">
             <Row k="Industry">{p.industries.map(industryLabel).join(", ")}</Row>
-            <Row k="Solves">{p.needs.map(needLabel).join(", ")}</Row>
+            <Row k="Solves">
+              {p.needs.map((id, i) => (
+                <span key={id}>
+                  {i > 0 && ", "}
+                  <Link href={`/solutions/${id}`} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">{needLabel(id)}</Link>
+                </span>
+              ))}
+            </Row>
             {client && <Row k="Client">{client}</Row>}
             {p.year && <Row k="Year">{p.year}</Row>}
             {p.duration && <Row k="Duration">{p.duration}</Row>}
             {p.updated && <Row k="Last updated">{monthYear(p.updated)}</Row>}
-            <Row k="Built with">{p.tech.slice(0, 5).map(techLabel).join(", ")}{p.tech.length > 5 ? ` +${p.tech.length - 5} more` : ""}</Row>
+            <Row k="Built with">
+              {p.tech.slice(0, 6).map((id, i) => (
+                <span key={id}>
+                  {i > 0 && ", "}
+                  {id in TOOL_PAGES ? <Link href={`/tools/${id}`} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent">{techLabel(id)}</Link> : techLabel(id)}
+                </span>
+              ))}
+              {p.tech.length > 6 ? ` +${p.tech.length - 6} more` : ""}
+            </Row>
             {p.links && p.links.length > 0 && (
               <div>
                 <dt className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">Links</dt>
